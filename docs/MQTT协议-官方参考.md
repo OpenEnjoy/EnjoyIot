@@ -54,9 +54,14 @@ payload 参数：
 
 ### 示例
 
-```JSON
-topic:/sys/hbtgIA0SuVw9lxjB/AA:BB:CC:DD:22/s/register,
-payload: {
+在 MQTT 客户端中分别填写 Topic 和 Payload。Payload 只填写下方的 JSON 对象。网关的标识放在 Topic 中，子设备的标识放在 `params` 中。
+
+Topic：`/sys/hbtgIA0SuVw9lxjB/AA:BB:CC:DD:22/s/register`
+
+Payload：
+
+```json
+{
         "id": "9f981472-7681-4392-b27e-9dc53fe0b020",
         "method": "thing.lifetime.register",
         "params": {
@@ -153,8 +158,16 @@ payload 参数：
 | method | String | thing.event.事件名                                           |
 | params | JSON   | 事件上报参数， 格式:{"参数 1":值 1} 具体见产品物模型中事件的定义 |
 
+### 示例
+
+将 Topic 和 `method` 中的 `事件名` 替换为物模型中同一个事件的标识符。
+
+Topic：`/sys/{productKey}/{deviceName}/s/event/事件名`
+
+Payload：
+
 ```json
-payload: {
+{
         "id": "2a72ddb8-7a84-4a57-b745-97698716fb9e",
         "method": "thing.event.事件名",
         "params": {
@@ -245,9 +258,14 @@ payload 参数：
 
 ### 示例
 
-```JSON
-topic:/sys/Rf4QSjbm65X45753/TEST_SW_000005/s/event/property/post,
-payload: {
+将 Topic 中的产品和设备标识替换为实际值，`params` 中的属性名和类型以产品物模型为准。
+
+Topic：`/sys/Rf4QSjbm65X45753/TEST_SW_000005/s/event/property/post`
+
+Payload：
+
+```json
+{
         "id": "2a72ddb8-7a84-4a57-b745-97698716fb9e",
         "method": "thing.event.property.post",
         "params": {
