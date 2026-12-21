@@ -185,15 +185,24 @@ class Convertor(ABC):
             Generator[str]: create index 语句
         """
 
-        def generate_columns(columns):
-            keys = [
-                f"{col['name'].lower()}{' ' + col['order'].lower() if col['order'] != 'ASC' else ''}"
-                for col in columns[0]
-            ]
+        def generate_columns(index):
+            # 新版将排序信息放在 detailed_columns，旧版用嵌套的 columns。
+            columns = index.get("detailed_columns") or index["columns"]
+            if columns and isinstance(columns[0], list):
+                columns = columns[0]
+
+            keys = []
+            for col in columns:
+                if isinstance(col, str):
+                    keys.append(col.lower())
+                    continue
+                name = col["name"].lower()
+                order = (col.get("order") or "ASC").lower()
+                keys.append(name if order == "asc" else f"{name} {order}")
             return ", ".join(keys)
 
         for no, index in enumerate(ddl["index"], 1):
-            columns = generate_columns(index["columns"])
+            columns = generate_columns(index)
             table_name = ddl["table_name"].lower()
             yield f"CREATE INDEX idx_{table_name}_{no:02d} ON {table_name} ({columns})"
 
