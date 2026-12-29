@@ -130,6 +130,7 @@ public class UWBStatusOneProcessor implements UWBMessageProcessor {
         }
         if(parts.length == 13){
             // status1:[LEN],TAG,[DEVID],[TIMESTAMP],[VBAT],[LAYID],[VELO],[SOS],[NAME],[HWV],[FWV]
+            uwbForwardedDataStatusOneDTO.setSos(parts[9].trim());
             uwbForwardedDataStatusOneDTO.setName(parts[10].trim());
             uwbForwardedDataStatusOneDTO.setHwv(parts[11].trim());
             uwbForwardedDataStatusOneDTO.setFwv(parts[12].trim());
